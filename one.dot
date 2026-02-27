@@ -1,0 +1,48 @@
+digraph CFG {
+    node [shape = box; style = rounded; fontname = "Arial";];
+    
+    Start [label = "Start";];
+    TryStart [label = "try {";];
+    PreparePS [label = "Prepare SQL & Create PreparedStatement";];
+    SetTitle [label = "ps.setString(1, title)";];
+    
+    CheckAuthor [label = "authorId <= 0 ?";];
+    SetAuthorNull [label = "ps.setNull(2, INTEGER)";];
+    SetAuthorID [label = "ps.setInt(2, authorId)";];
+    
+    CheckEra [label = "era == null OR empty ?";];
+    SetEraNull [label = "ps.setNull(3, VARCHAR)";];
+    SetEra [label = "ps.setString(3, era)";];
+    
+    Execute [label = "rowsInserted = ps.executeUpdate()";];
+    ReturnTrue [label = "return rowsInserted > 0";];
+    
+    CatchBlock [label = "catch(SQLException)";];
+    ReturnFalse [label = "return false";];
+    
+    End [label = "End";];
+    
+    Start -> TryStart;
+    TryStart -> PreparePS;
+    PreparePS -> SetTitle;
+    
+    SetTitle -> CheckAuthor;
+    CheckAuthor -> SetAuthorNull [label = "Yes";];
+    CheckAuthor -> SetAuthorID [label = "No";];
+    
+    SetAuthorNull -> CheckEra;
+    SetAuthorID -> CheckEra;
+    
+    CheckEra -> SetEraNull [label = "Yes";];
+    CheckEra -> SetEra [label = "No";];
+    
+    SetEraNull -> Execute;
+    SetEra -> Execute;
+    
+    Execute -> ReturnTrue;
+    ReturnTrue -> End;
+    
+    TryStart -> CatchBlock [style = dashed; label = "Exception";];
+    CatchBlock -> ReturnFalse;
+    ReturnFalse -> End;
+}

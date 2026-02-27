@@ -1,0 +1,55 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  width: 320px;
+}
+
+.display {
+  background-color: #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  padding: 10px;
+  text-align: right;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 8px;
+}
+
+.keys button {
+  background-color: #ddd;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.keys button:hover {
+  background-color: #ccc;
+}
+
+.keys button[data-op] {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.keys button[data-op]:hover {
+  background-color: #388E3C;
+}

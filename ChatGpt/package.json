@@ -1,0 +1,16 @@
+{
+  "name": "chatgpt",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "gpt.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@google/genai": "^1.24.0",
+    "prompt-sync": "^4.2.0"
+  }
+}

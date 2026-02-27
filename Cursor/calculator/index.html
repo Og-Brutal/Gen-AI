@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Calculator</h1>
+    <div class="display" id="display">0</div>
+    <div class="keys">
+      <button data-key="7" data-type="number">7</button>
+      <button data-key="8" data-type="number">8</button>
+      <button data-key="9" data-type="number">9</button>
+      <button data-op="/" data-type="operator">÷</button>
+      <button data-key="4" data-type="number">4</button>
+      <button data-key="5" data-type="number">5</button>
+      <button data-key="6" data-type="number">6</button>
+      <button data-op="*" data-type="operator">×</button>
+      <button data-key="1" data-type="number">1</button>
+      <button data-key="2" data-type="number">2</button>
+      <button data-key="3" data-type="number">3</button>
+      <button data-op="-" data-type="operator">−</button>
+      <button data-key="0" data-type="number">0</button>
+      <button data-key="." data-type="number">.</button>
+      <button data-action="clear">AC</button>
+      <button data-op="+" data-type="operator">+</button>
+      <button data-action="calculate">=</button>
+    </div>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
